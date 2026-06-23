@@ -26,7 +26,22 @@ npm run build
 npm run preview
 ```
 
-## Git & GitHub Pages Deploy
+## Deploy to Vercel (recommended)
+
+1. Import repo on [vercel.com](https://vercel.com)
+2. **Root Directory:** `vlm_frontend_react`
+3. **Framework:** Vite
+4. **Build Command:** `npm run build`
+5. **Output Directory:** `dist`
+6. **Environment:** `VITE_BASE_URL` = `/` (default — do not set repo subpath on Vercel)
+
+`vercel.json` handles SPA routing — all routes serve `index.html` (no redirect loop).
+
+Live example: `https://vlm-coral.vercel.app/roles`
+
+> Do **not** use GitHub Pages `404.html` redirect on Vercel — it causes infinite `?p=/&q=p=/` loops.
+
+## Deploy to GitHub Pages
 
 ### 1. Initialize Git (first time, from project root)
 
